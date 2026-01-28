@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taliway - Point Projet /// BAPTISTE FORT</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#1a1a1a',
+                        'brand-white': '#fafafa',
+                        'brand-gray': '#f5f5f5',
+                        'brand-gold': '#C9A962',
+                        'brand-gold-light': '#E8D5A3',
+                        'brand-blue': '#4A6FA5',
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        display: ['Syne', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'hard': '4px 4px 0px 0px #1a1a1a',
+                        'hard-sm': '2px 2px 0px 0px #1a1a1a',
+                        'gold': '4px 4px 0px 0px #C9A962',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { cursor: default; }
+        body { background-color: #fafafa; overflow-x: hidden; }
+        .border-hard { border: 2px solid #1a1a1a; }
+        .marquee-container { overflow: hidden; white-space: nowrap; }
+        .marquee-content { display: inline-block; animation: marquee 40s linear infinite; }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .brut-box {
+            background: white;
+            border: 2px solid #1a1a1a;
+            box-shadow: 4px 4px 0px 0px #1a1a1a;
+            transition: all 0.3s ease;
+        }
+        .brut-box:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #1a1a1a;
+        }
+        .tag {
+            display: inline-block;
+            background: #1a1a1a;
+            color: white;
+            padding: 4px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .tag-gold { background: #C9A962; color: #1a1a1a; }
+        .tag-green { background: #22c55e; color: white; }
+        .tag-orange { background: #f97316; color: white; }
+        .tag-blue { background: #3b82f6; color: white; }
+        ul.check-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        ul.check-list li::before {
+            content: '\2192';
+            position: absolute;
+            left: 0;
+            color: #C9A962;
+            font-weight: bold;
+        }
+        .section-header { background: #1a1a1a; color: white; }
+        .gold-accent { color: #C9A962; }
+        .bg-gold-accent { background: #C9A962; }
+        html.lenis { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto; }
+    </style>
+</head>
+
+<body class="text-brand-black selection:bg-brand-gold selection:text-black">
+
+    <!-- NAV -->
+    <nav class="fixed top-0 w-full z-50 bg-white border-b-2 border-brand-black flex justify-between items-stretch">
+        <div class="px-6 py-4 bg-brand-black text-white font-display font-bold text-xl tracking-tight flex items-center">
+            BAPTISTE<span class="text-brand-gold">/</span>FORT
+        </div>
+        <div class="hidden md:flex flex-1 items-center overflow-hidden bg-brand-gold border-l-2 border-brand-black border-r-2">
+            <div class="marquee-container w-full font-mono font-medium text-xs text-brand-black">
+                <div class="marquee-content">
+                    &nbsp;&nbsp;&nbsp;TALIWAY /// AUTOMATISATION EMAIL /// API TELIWAY /// N8N WORKFLOW /// SUPABASE /// CLAUDE AI&nbsp;&nbsp;&nbsp;
+                    &nbsp;&nbsp;&nbsp;TALIWAY /// AUTOMATISATION EMAIL /// API TELIWAY /// N8N WORKFLOW /// SUPABASE /// CLAUDE AI&nbsp;&nbsp;&nbsp;
+                </div>
+            </div>
+        </div>
+        <div class="px-6 py-4 font-mono font-medium hover:bg-brand-black hover:text-white transition-colors cursor-pointer text-xs flex items-center tracking-wide">
+            POINT PROJET
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <header class="pt-28 pb-16 px-4 md:px-8 max-w-6xl mx-auto">
+        <div class="bg-white border-hard p-8 md:p-12 shadow-hard mb-10 relative">
+            <div class="absolute -top-3 -left-3 bg-brand-gold text-brand-black font-mono font-medium px-4 py-2 text-xs tracking-wide">
+                TALIWAY
+            </div>
+
+            <h1 class="font-display font-black text-4xl md:text-6xl mb-8 leading-tight">
+                Point projet<br>
+                <span class="gold-accent">Taliway</span>
+            </h1>
+
+            <div class="space-y-5 text-base font-sans font-normal max-w-3xl text-brand-black/80">
+                <p>Hey Vincent,</p>
+                <p class="font-medium text-brand-black">Suite aux retours de Prevote, petit recap de ou on en est.</p>
+            </div>
+        </div>
+
+        <!-- STATUT -->
+        <div class="grid md:grid-cols-12 gap-6 items-stretch">
+            <div class="md:col-span-8 bg-brand-black text-white border-hard p-8 md:p-10">
+                <p class="text-brand-gold font-mono text-xs mb-3 tracking-wider">// STATUT PROJET</p>
+                <h2 class="font-display font-black text-3xl md:text-4xl mb-4">Demo <span class="text-brand-gold">validee</span></h2>
+                <p class="text-white/70 mb-6">La demo permet de montrer que le principe fonctionne. C'est une base.</p>
+                <div class="bg-white/10 p-4 border border-white/20">
+                    <p class="font-mono text-lg"><span class="text-brand-gold font-bold">Prochaine etape :</span> Construction de la version prod</p>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 bg-brand-gold border-hard p-8 flex flex-col justify-center">
+                <p class="mb-2 font-mono text-xs text-brand-black/60 tracking-wide">AVANCEMENT</p>
+                <h3 class="font-bold font-mono text-2xl mb-3 border-b-2 border-brand-black pb-2">Phase 1 OK</h3>
+                <p class="text-brand-black font-medium text-sm">En attente retours Prevote</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- MODULES -->
+    <main class="px-4 md:px-8 max-w-6xl mx-auto pb-24 space-y-16">
+
+        <!-- CE QU'ON A CONSTRUIT POUR LA DEMO -->
+        <section class="brut-box p-0">
+            <div class="section-header p-4 md:p-6 flex justify-between items-center">
+                <h2 class="font-display font-bold text-xl md:text-2xl">Ce qu'on a construit pour la demo</h2>
+                <span class="tag-green">FAIT</span>
+            </div>
+            <div class="p-6 md:p-10">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <div class="border-l-4 border-brand-gold pl-4">
+                            <h4 class="font-bold mb-2">Workflow n8n</h4>
+                            <p class="text-brand-black/70 text-sm">Structure de base en place (trigger email, appel API Teliway, generation reponse avec Claude)</p>
+                        </div>
+                        <div class="border-l-4 border-brand-gold pl-4">
+                            <h4 class="font-bold mb-2">Connexion API Teliway</h4>
+                            <p class="text-brand-black/70 text-sm">Ca fonctionne, on recupere les statuts de livraison</p>
+                        </div>
+                        <div class="border-l-4 border-brand-gold pl-4">
+                            <h4 class="font-bold mb-2">Scripts de test Python</h4>
+                            <p class="text-brand-black/70 text-sm">Pour valider l'integration API</p>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="border-l-4 border-brand-gold pl-4">
+                            <h4 class="font-bold mb-2">Schema Supabase</h4>
+                            <p class="text-brand-black/70 text-sm">Ecrit et pret a deployer</p>
+                        </div>
+                        <div class="border-l-4 border-brand-gold pl-4">
+                            <h4 class="font-bold mb-2">Page demo web</h4>
+                            <p class="text-brand-black/70 text-sm">Pour presenter le concept</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CE QU'IL NOUS RESTE A CONSTRUIRE -->
+        <section class="brut-box p-0">
+            <div class="section-header p-4 md:p-6 flex justify-between items-center">
+                <h2 class="font-display font-bold text-xl md:text-2xl">Ce qu'il nous reste a construire</h2>
+                <span class="tag-orange">A FAIRE</span>
+            </div>
+            <div class="p-6 md:p-10 space-y-10">
+
+                <!-- Retours Prevote -->
+                <div>
+                    <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-3">
+                        <span class="bg-brand-black text-white px-3 py-1 text-sm">01</span>
+                        Retours Prevote
+                    </h3>
+                    <ul class="check-list text-brand-black/80">
+                        <li>Integrer leurs ajustements (2-3 points remontes)</li>
+                        <li>Corriger les erreurs dans certains emails (variables, conditions)</li>
+                    </ul>
+                </div>
+
+                <!-- Workflow n8n -->
+                <div>
+                    <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-3">
+                        <span class="bg-brand-black text-white px-3 py-1 text-sm">02</span>
+                        Workflow n8n
+                    </h3>
+                    <ul class="check-list text-brand-black/80">
+                        <li>Finaliser le routage selon les types de demandes</li>
+                        <li>Ameliorer les prompts Claude</li>
+                        <li>Ajouter la gestion d'erreurs (timeout API, numero invalide, etc.)</li>
+                        <li>Mettre en place les logs</li>
+                    </ul>
+                </div>
+
+                <!-- Supabase - Memoire -->
+                <div>
+                    <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-3">
+                        <span class="bg-brand-black text-white px-3 py-1 text-sm">03</span>
+                        Supabase - Memoire
+                    </h3>
+                    <ul class="check-list text-brand-black/80">
+                        <li>Deployer la base de donnees</li>
+                        <li>Brancher les nodes dans n8n</li>
+                        <li>Systeme de memoire conversationnelle (le client n'a pas a repeter son numero si il revient)</li>
+                        <li>Historique des echanges par client</li>
+                    </ul>
+                </div>
+
+                <!-- Filtrage emails - Whitelist -->
+                <div>
+                    <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-3">
+                        <span class="bg-brand-black text-white px-3 py-1 text-sm">04</span>
+                        Filtrage emails - Whitelist
+                    </h3>
+                    <ul class="check-list text-brand-black/80">
+                        <li>Creer un systeme pour filtrer les emails entrants</li>
+                        <li>Ne pas repondre aux spams, newsletters, etc.</li>
+                        <li>Liste blanche des domaines/clients autorises</li>
+                    </ul>
+                </div>
+
+                <!-- Infrastructure -->
+                <div>
+                    <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-3">
+                        <span class="bg-brand-black text-white px-3 py-1 text-sm">05</span>
+                        Infrastructure
+                    </h3>
+                    <ul class="check-list text-brand-black/80">
+                        <li>Hebergement n8n : soit VPS dedie chez eux, soit n8n Cloud</li>
+                        <li>Configuration de l'environnement de prod</li>
+                    </ul>
+                </div>
+
+                <!-- Securite -->
+                <div>
+                    <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-3">
+                        <span class="bg-brand-black text-white px-3 py-1 text-sm">06</span>
+                        Securite
+                    </h3>
+                    <ul class="check-list text-brand-black/80">
+                        <li>Passer les credentials en variables d'environnement (actuellement en dur)</li>
+                        <li>Securiser les acces API</li>
+                    </ul>
+                </div>
+
+                <!-- Tests -->
+                <div>
+                    <h3 class="font-display font-bold text-lg mb-4 flex items-center gap-3">
+                        <span class="bg-brand-black text-white px-3 py-1 text-sm">07</span>
+                        Tests
+                    </h3>
+                    <ul class="check-list text-brand-black/80">
+                        <li>Tester tous les cas de figure avant mise en prod</li>
+                        <li>Emails valides/invalides, numeros inexistants, etc.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CE QU'ON ATTEND DE PREVOTE -->
+        <section class="brut-box p-0">
+            <div class="section-header p-4 md:p-6 flex justify-between items-center bg-brand-gold border-b-2 border-brand-black">
+                <h2 class="font-display font-bold text-xl md:text-2xl text-brand-black">Ce qu'on attend de Prevote</h2>
+                <span class="tag">EN ATTENTE</span>
+            </div>
+            <div class="p-6 md:p-10">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-brand-gray p-6 border-2 border-brand-black">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 bg-brand-black text-white flex items-center justify-center font-mono text-sm">1</span>
+                            <h4 class="font-bold">Retours detailles</h4>
+                        </div>
+                        <p class="text-brand-black/70 text-sm">Sur les erreurs emails</p>
+                    </div>
+                    <div class="bg-brand-gray p-6 border-2 border-brand-black">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 bg-brand-black text-white flex items-center justify-center font-mono text-sm">2</span>
+                            <h4 class="font-bold">Choix hebergement</h4>
+                        </div>
+                        <p class="text-brand-black/70 text-sm">VPS ou Cloud</p>
+                    </div>
+                    <div class="bg-brand-gray p-6 border-2 border-brand-black">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 bg-brand-black text-white flex items-center justify-center font-mono text-sm">3</span>
+                            <h4 class="font-bold">Acces Gmail</h4>
+                        </div>
+                        <p class="text-brand-black/70 text-sm">Definitif</p>
+                    </div>
+                    <div class="bg-brand-gray p-6 border-2 border-brand-black">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="w-8 h-8 bg-brand-black text-white flex items-center justify-center font-mono text-sm">4</span>
+                            <h4 class="font-bold">Liste blanche</h4>
+                        </div>
+                        <p class="text-brand-black/70 text-sm">Clients si besoin</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESUME -->
+        <section class="brut-box p-0 bg-brand-black text-white">
+            <div class="p-6 md:p-10">
+                <h2 class="font-display font-bold text-2xl md:text-3xl mb-8 border-b border-white/20 pb-4">Resume</h2>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div>
+                        <h4 class="font-mono text-brand-gold text-sm mb-4">SITUATION ACTUELLE</h4>
+                        <p class="text-white/80 mb-2">La demo valide le concept</p>
+                        <p class="text-white/60 text-sm">Maintenant faut construire le reste pour avoir quelque chose de solide en prod.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-mono text-brand-gold text-sm mb-4">PROCHAINES ETAPES</h4>
+                        <p class="text-white/80">Attente des retours Prevote pour avancer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-black text-white py-16 px-4 md:px-8 border-t-4 border-brand-gold">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="mb-10 font-sans text-lg leading-relaxed">
+                <p class="mb-6 text-white/70">Voila ou on en est. La demo valide le concept, maintenant faut construire le reste pour avoir quelque chose de solide en prod.</p>
+            </div>
+
+            <div class="font-display font-bold text-2xl md:text-3xl text-brand-gold px-10 py-5">
+                TALIWAY - POINT PROJET
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/20 text-white/40 text-sm">
+                <p>Baptiste Fort - Automatisation IA</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), direction: 'vertical', smooth: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray('.brut-box').forEach((box, i) => {
+            gsap.from(box, { scrollTrigger: { trigger: box, start: 'top 85%', toggleActions: 'play none none reverse' }, y: 40, opacity: 0, duration: 0.8, ease: 'power2.out' });
+        });
+    </script>
+
+</body>
+</html>
